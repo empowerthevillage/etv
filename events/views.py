@@ -1779,10 +1779,8 @@ def process_silent_auction_purchase(request):
                 "etvnotifications@gmail.com",
                 [
                     "admin@empowerthevillage.org",
-                    "chandler@eliftcreations.com",
                     "ayo@empowerthevillage.org",
                 ],
-                # ['chandler@eliftcreations.com'],
                 fail_silently=True,
             )
             order_obj = SilentAuctionPurchase()
@@ -1868,7 +1866,6 @@ def free_registration(request, slug):
                     confirmation_plain_text,
                     from_email,
                     [
-                        "chandler@eliftcreations.com",
                         "ayo@empowerthevillage.org",
                         "admin@empowerthevillage.org",
                     ],
@@ -1876,7 +1873,6 @@ def free_registration(request, slug):
                 )
             except:
                 pass
-            # send_mail(confirmation_subject, confirmation_plain_text, from_email, ['chandler@eliftcreations.com'], html_message=confirmation_content)
 
             sweetify.success(
                 request,

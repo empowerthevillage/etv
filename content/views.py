@@ -55,13 +55,12 @@ def contact(request):
                   'email': obj.email,
                   'message': obj.message,
               })
-              recipients = ['chandler@eliftcreations.com', 'admin@empowerthevillage.org', 'ayo@empowerthevillage.org']
+              recipients = ['admin@empowerthevillage.org', 'ayo@empowerthevillage.org']
               send_mail(
                   'New Contact Us Request',
                   str('A new contact request has been received from'+ str(obj.name)),
                   'etvnotifications@gmail.com',
                   recipients,
-                  # ['chandler@eliftcreations.com'],
                   html_message=detail_content,
                   fail_silently=True
               )

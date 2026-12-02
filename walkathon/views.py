@@ -153,10 +153,8 @@ def walker_registration(request):
                 "etvnotifications@gmail.com",
                 [
                     "admin@empowerthevillage.org",
-                    "chandler@eliftcreations.com",
                     "ayo@empowerthevillage.org",
                 ],
-                # ['chandler@eliftcreations.com'],
                 fail_silently=True,
             )
             try:
@@ -365,10 +363,8 @@ def sponsor(request):
                 "etvnotifications@gmail.com",
                 [
                     "admin@empowerthevillage.org",
-                    "chandler@eliftcreations.com",
                     "ayo@empowerthevillage.org",
                 ],
-                # ['chandler@eliftcreations.com'],
                 fail_silently=True,
             )
             spons_obj.first_name = first_name
@@ -506,10 +502,8 @@ def process_walker_donation(request):
                 "etvnotifications@gmail.com",
                 [
                     "admin@empowerthevillage.org",
-                    "chandler@eliftcreations.com",
                     "ayo@empowerthevillage.org",
                 ],
-                # ['chandler@eliftcreations.com'],
                 fail_silently=True,
             )
 

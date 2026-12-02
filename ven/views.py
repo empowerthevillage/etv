@@ -94,7 +94,7 @@ def venForm(request):
                     'bus_priority3': obj.priority3,
                 })
                 confirmation_plain_text = 'View email in browser'      
-                send_mail(confirmation_subject, confirmation_plain_text, from_email, ['chandler@eliftcreations.com', 'ayo@empowerthevillage.org', 'admin@empowerthevillage.org'], html_message=confirmation_content)
+                send_mail(confirmation_subject, confirmation_plain_text, from_email, ['ayo@empowerthevillage.org', 'admin@empowerthevillage.org'], html_message=confirmation_content)
   
         elif request.POST.get('submission-type') == 'family':
             form = request.POST
@@ -141,7 +141,7 @@ def venForm(request):
                 'fam_priority3': obj.priority3,
             })
             confirmation_plain_text = 'View email in browser'      
-            send_mail(confirmation_subject, confirmation_plain_text, from_email, ['chandler@eliftcreations.com', 'ayo@empowerthevillage.org', 'admin@empowerthevillage.org'], html_message=confirmation_content)
+            send_mail(confirmation_subject, confirmation_plain_text, from_email, ['ayo@empowerthevillage.org', 'admin@empowerthevillage.org'], html_message=confirmation_content)
         
         elif request.POST.get('submission-type') == 'both':
             form = request.POST
@@ -242,7 +242,7 @@ def venForm(request):
                 'fam_priority3': individual_obj.priority3,
             })
             confirmation_plain_text = 'View email in browser'      
-            send_mail(confirmation_subject, confirmation_plain_text, from_email, ['chandler@eliftcreations.com', 'ayo@empowerthevillage.org', 'admin@empowerthevillage.org'], html_message=confirmation_content)
+            send_mail(confirmation_subject, confirmation_plain_text, from_email, ['ayo@empowerthevillage.org', 'admin@empowerthevillage.org'], html_message=confirmation_content)
         return redirect('/village-empowerment-network-nomination')
         
     else:

@@ -105,8 +105,7 @@ def strivers_application(request):
         {
             'application': app_obj,
         })
-        recipients = ['chandler@eliftcreations.com', 'admin@empowerthevillage.org', 'ayo@empowerthevillage.org', 'villagestrivers@empowerthevillage.org']
-        #recipients = ['chandler@eliftcreations.com']
+        recipients = ['admin@empowerthevillage.org', 'ayo@empowerthevillage.org', 'villagestrivers@empowerthevillage.org']
         send_mail(
             'New Village Strivers Application!',
             str('A new village Strivers Application has been received! '+ str(app_obj)),

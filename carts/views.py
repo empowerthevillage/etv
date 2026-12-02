@@ -501,11 +501,9 @@ def new_charge(request):
             )
 
             recipients = [
-                "chandler@eliftcreations.com",
                 "admin@empowerthevillage.org",
                 "ayo@empowerthevillage.org",
             ]
-            # recipients = ['chandler@eliftcreations.com']
             send_mail(
                 "New Swag Purchase!",
                 str(
@@ -851,11 +849,9 @@ def gallery_sale(request):
         )
 
         recipients = [
-            "chandler@eliftcreations.com",
             "admin@empowerthevillage.org",
             "ayo@empowerthevillage.org",
         ]
-        # recipients = ['chandler@eliftcreations.com']
         send_mail(
             "New Art Purchase!",
             str(
@@ -1009,12 +1005,10 @@ def full_gallery_sale(request):
         )
 
         recipients = [
-            "chandler@eliftcreations.com",
             "shannon@empowerthevillage.org",
             "admin@empowerthevillage.org",
             "ayo@empowerthevillage.org",
         ]
-        # recipients = ['chandler@eliftcreations.com']
         item_string = ""
         try:
             for x in items:
