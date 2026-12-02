@@ -38,9 +38,11 @@
   integrity="sha512-pHVGpX7F/27yZ0ISY+VVjyULApbDlD0/X0rgGbTqCE7WFW5MezNTWG/dnhtbBuICzsd0WQPgpE4REBLv+UqChw=="
   crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-<!-- PayPal SDK -->
+<!-- PayPal SDK (not on /donation/, where Bloomerang loads its own PayPal script) -->
+{% if request.path != '/donation/' %}
 <script
   src="https://www.paypal.com/sdk/js?client-id=AS691wwoe-JDGscxIYcn20-MiiNmZFDHTeGgZbLuDuqT6CezfP4LMwN-uckzbLfZfirv7ESyyQ0padIz"></script>
+{% endif %}
 
 <!-- Validate -->
 <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.3/dist/jquery.validate.min.js"></script>
