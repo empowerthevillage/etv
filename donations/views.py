@@ -10,6 +10,7 @@ from addresses.models import Address
 from addresses.forms import BillingAddressForm
 from .models import donation
 from django.core.mail import send_mail
+from etv.utils import verify_recaptcha
 
 from mailchimp_marketing import Client
 
@@ -35,7 +36,7 @@ def send_test_email(request):
         'Test!',
         'A successful test email has been sent',
         'admin@empowerthevillage.org',
-        ['chandler@eliftcreations.com'],
+        ['admin@empowerthevillage.org'],
         fail_silently=False
     )
     return HttpResponse('mail sent')
@@ -67,6 +68,8 @@ def donate(request):
     return render(request, "donate.html", context)
 
 def donation_create(request):
+    if not verify_recaptcha(request):
+        return HttpResponse('error', status=400)
     amount = request.POST.get('amount')
     frequency = request.POST.get('frequency')
     donor_level = request.POST.get('amount')
@@ -118,6 +121,8 @@ def donation_create(request):
     return HttpResponse('Incomplete Donation Created')
 
 def donation_review(request):
+    if not verify_recaptcha(request):
+        return HttpResponse('error', status=400)
     
     nonce = request.POST.get('nonce')
     donation_id = request.session.get('donation_id')
@@ -132,6 +137,8 @@ def donation_review(request):
     return JsonResponse(data)
 
 def express_review(request):
+    if not verify_recaptcha(request):
+        return HttpResponse('error', status=400)
     amount = request.POST.get('contact_info[amount]')
     frequency = request.POST.get('contact_info[frequency]')
     donor_level = request.POST.get('contact_info[amount]')
@@ -191,6 +198,8 @@ def express_review(request):
     return HttpResponse('Incomplete Donation Created')
 
 def donation_complete(request):
+    if not verify_recaptcha(request):
+        return HttpResponse('error', status=400)
     donation_id = request.session.get('donation_id')
     donation_obj = donation.objects.get(id=donation_id)
     braintree_id = request.session.get('braintree_id')
@@ -228,8 +237,7 @@ def donation_complete(request):
                 'New Donation!',
                 str('A new $'+ str(amount) +' donation has been received from '+ str(donation_obj.get_full_name) +' through www.empowerthevillage.org!'),
                 'etvnotifications@gmail.com',
-                ['admin@empowerthevillage.org', 'chandler@eliftcreations.com', 'ayo@empowerthevillage.org'],
-                #['chandler@eliftcreations.com'],
+                ['admin@empowerthevillage.org', 'ayo@empowerthevillage.org'],
                 fail_silently=True
             )
             del request.session['donation_id']
@@ -267,11 +275,12 @@ def donation_complete(request):
                     'New Donation!',
                     str('A new recurring $'+ str(amount) +' donation has been received from '+ donation_obj.get_full_name +' through www.empowerthevillage.org!'),
                     'etvnotifications@gmail.com',
-                    ['admin@empowerthevillage.org', 'chandler@eliftcreations.com', 'ayo@empowerthevillage.org'],
-                    #['chandler@eliftcreations.com'],
+                    ['admin@empowerthevillage.org', 'ayo@empowerthevillage.org'],
                     fail_silently=True
                 )
                 data = 'success'
+            else:
+                data = 'error'
         else:
             data = 'error'
         return HttpResponse(data)
@@ -296,8 +305,7 @@ def donation_complete(request):
                 'New Donation!',
                 str('A new $'+ str(amount) +'donation has been received from '+ str(donation_obj.get_full_name) +'through www.empowerthevillage.org!'),
                 'etvnotifications@gmail.com',
-                ['admin@empowerthevillage.org', 'chandler@eliftcreations.com', 'ayo@empowerthevillage.org'],
-                #['chandler@eliftcreations.com'],
+                ['admin@empowerthevillage.org', 'ayo@empowerthevillage.org'],
                 fail_silently=True
             )
             del request.session['donation_id']
