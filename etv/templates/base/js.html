@@ -63,8 +63,9 @@
   }
   if (window.grecaptcha && grecaptcha.ready) { grecaptcha.ready(etvRefreshCaptcha); }
   setInterval(etvRefreshCaptcha, 90000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { etvRefreshCaptcha(); } });  // timers pause in background tabs
 
-  $.ajaxPrefilter(function (options) {
+  $.ajaxPrefilter(function (options, originalOptions, jqXHR) {
     var guarded = ['/cart/charge', '/cart/ticket-nb', '/cart/presale-checkout',
       '/cart/full-gallery-checkout', '/events/process-silent-auction-purchase/',
       '/unity-walk-2026/register/', '/unity-walk-2026/sponsor/',
@@ -79,6 +80,7 @@
     } else if (options.data && typeof options.data === 'object') {
       options.data['g-recaptcha-response'] = etvCaptchaToken;
     }
+    jqXHR.always(function () { setTimeout(etvRefreshCaptcha, 0); });  // each token works once: get a new one after this request
   });
 </script>
 
