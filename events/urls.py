@@ -45,7 +45,7 @@ urlpatterns = [
         silent_auction_buy_now,
         name="silent-auction-buy-now",
     ),
-    path("process-silent-auction-purchase/", process_silent_auction_purchase),
+    # path("process-silent-auction-purchase/", process_silent_auction_purchase),
     path("ticket/<ticket_id>/", ticket, name="ticket-detail"),
     path("<slug>/", event_detail, name="detail"),
     path("<slug>/buy-tickets/", event_ticket_checkout, name="ticket-checkout"),

@@ -17,7 +17,7 @@ urlpatterns = [
     path('2023-holiday-gift-guide/', gift_guide_2023),
     path('nj-filter-new/', nj_filter_new),
     path('new/<state>/filter', listing_filter),
-    path('get-counties/<state>', get_counties),
+    # path('get-counties/<state>', get_counties),
     path('<slug>/', individual_state_view),
     path('<state_slug>/<slug>/', individual_book_view),
 ]
