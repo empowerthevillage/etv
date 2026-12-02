@@ -1784,6 +1784,12 @@ $50, $100, $500 or whatever you are inspired to invest in the community!{% endbl
         #donation-form-container [type="radio"]:checked + span:after {
           transform: scale(0.5);
         }
+        /* Checkbox labels can wrap onto two lines on phones. Materialize fixes them at one 25px line and the
+           old page's styles pull them up 5px, so a second line ran into the text below. */
+        #donation-form-container [type="checkbox"] + span {
+          height: auto;
+          margin-bottom: 0;
+        }
         #donation-form-container label.error,
         #donation-form-container #card-errors,
         #donation-form-container .errors {
