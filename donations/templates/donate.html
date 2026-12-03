@@ -1934,6 +1934,19 @@ $100, $250, $500 or whatever you are inspired to invest in the community!{% endb
           padding-top: 10px;
         }
 
+        /* Amount labels: the old page fixes radio labels at one line (30px, or 25px from 993px), so a label that
+           wraps onto a second line ran into the one below. They grow instead, with those heights as the minimum. */
+        #donation-form-container .section.donation [type="radio"]+span {
+          height: auto !important;
+          min-height: 30px;
+        }
+
+        @media only screen and (min-width: 993px) {
+          #donation-form-container .section.donation [type="radio"]+span {
+            min-height: 25px;
+          }
+        }
+
         .etv-steps-on .section.contact {
           column-gap: 16px;
           display: grid;
@@ -2461,9 +2474,7 @@ $100, $250, $500 or whatever you are inspired to invest in the community!{% endb
       <h5 class="donation-title">Empower The Village Needs Your Support!</h5>
       <br>
       <h7 style="margin-top: 40px !important;">Our mission is to develop, guide, and implement breakthrough, scalable
-        strategies that <b>empower people, businesses, and community organizations to realize their full
-          potential.</b> We accomplish our mission through Advancing Entrepreneurship, Fueling Economic Empowerment,
-        Inspiring Independence, and Strengthening Communities!</h7>
+        strategies that <b>Advance Entrepreneurship, Fuel Economic Empowerment, and Strengthening Communities!</b></h7>
       <br>
       <iframe class="yt-video yt-short" style="margin-bottom: 30px;"
         src="https://www.youtube-nocookie.com/embed/rDNNBBitigQ" title="YouTube video player" frameborder="0"
