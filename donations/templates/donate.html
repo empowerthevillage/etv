@@ -2547,6 +2547,14 @@ $50, $100, $500 or whatever you are inspired to invest in the community!{% endbl
     background-color: rgba(255, 255, 255, 0.954);
   }
 
+  /* Stacked columns (below Materialize's l breakpoint): intro and video first, donation card second */
+  @media only screen and (max-width: 992px) {
+    .content-container {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+  }
+
   .required {
     color: red
   }
