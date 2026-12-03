@@ -3,8 +3,8 @@
 ETV | Donate
 {% endblock %}
 {% block canonical %}https://www.empowerthevillage.org/donation/{% endblock %}
-{% block seo_description %}Empower The Village Needs Your Support! Unleash the Power of The Village by donating $25,
-$50, $100, $500 or whatever you are inspired to invest in the community!{% endblock %}
+{% block seo_description %}Empower The Village Needs Your Support! Unleash the Power of The Village by donating $50,
+$100, $250, $500 or whatever you are inspired to invest in the community!{% endblock %}
 {% load static %}
 
 {% block content %}
@@ -210,13 +210,13 @@ $50, $100, $500 or whatever you are inspired to invest in the community!{% endbl
 '    <div class="section donation">' + 
 '      <h3>Donation</h3>' + 
 '      <div class="field radio 14996480 required" >' + 
-'<label for="14996480"><input id="14996480" name="donation-level" class="required" type="radio" value="25.000000" maxlength="255"></input><span class="label">$25.00 - Village Member</span></label>' + 
+'<label for="14996480"><input id="14996480" name="donation-level" class="required" type="radio" value="50.000000" maxlength="255"></input><span class="label">$50.00 - Village Member</span></label>' + 
 '</div>' + 
 '<div class="field radio 14996481 required" >' + 
-'<label for="14996481"><input id="14996481" name="donation-level" class="required" type="radio" value="50.000000" maxlength="255"></input><span class="label">$50.00 - Village Patron</span></label>' + 
+'<label for="14996481"><input id="14996481" name="donation-level" class="required" type="radio" value="100.000000" maxlength="255"></input><span class="label">$100.00 - Village Patron</span></label>' + 
 '</div>' + 
 '<div class="field radio 14996482 required" >' + 
-'<label for="14996482"><input id="14996482" name="donation-level" class="required" type="radio" value="100.000000" maxlength="255"></input><span class="label">$100.00 - Village Supporter</span></label>' + 
+'<label for="14996482"><input id="14996482" name="donation-level" class="required" type="radio" value="250.000000" maxlength="255"></input><span class="label">$250.00 - Village Supporter</span></label>' + 
 '</div>' + 
 '<div class="field radio 14996483 required" >' + 
 '<label for="14996483"><input id="14996483" name="donation-level" class="required" type="radio" value="500.000000" maxlength="255"></input><span class="label">$500.00 - Village Leader</span></label>' + 
@@ -228,16 +228,7 @@ $50, $100, $500 or whatever you are inspired to invest in the community!{% endbl
 '<label for="14996485"><input id="14996485" name="donation-level" class="required" type="radio" value="2500.000000" maxlength="255"></input><span class="label">$2,500.00 - Village Council</span></label>' + 
 '</div>' + 
 '<div class="field radio 14996486 required" >' + 
-'<label for="14996486"><input id="14996486" name="donation-level" class="required" type="radio" value="5000.000000" maxlength="255"></input><span class="label">$5,000.00 - Bronze</span></label>' + 
-'</div>' + 
-'<div class="field radio 14996487 required" >' + 
-'<label for="14996487"><input id="14996487" name="donation-level" class="required" type="radio" value="10000.000000" maxlength="255"></input><span class="label">$10,000.00 - Silver</span></label>' + 
-'</div>' + 
-'<div class="field radio 14996488 required" >' + 
-'<label for="14996488"><input id="14996488" name="donation-level" class="required" type="radio" value="15000.000000" maxlength="255"></input><span class="label">$15,000.00 - Gold</span></label>' + 
-'</div>' + 
-'<div class="field radio 14996489 required" >' + 
-'<label for="14996489"><input id="14996489" name="donation-level" class="required" type="radio" value="25000.000000" maxlength="255"></input><span class="label">$25,000.00 - Platinum</span></label>' + 
+'<label for="14996486"><input id="14996486" name="donation-level" class="required" type="radio" value="5000.000000" maxlength="255"></input><span class="label">$5,000.00 - Founder\'s Circle</span></label>' + 
 '</div>' + 
 '<div class="field radio other-option required" >' + 
 '<label for="other-option"><input id="other-option" name="donation-level" class="required" type="radio" maxlength="255"></input><span class="label">Other</span></label>' + 
@@ -2064,7 +2055,8 @@ $50, $100, $500 or whatever you are inspired to invest in the community!{% endbl
             grid-template-columns: 1fr;
             grid-template-rows: none !important;
           }
-          .etv-other {
+          .etv-other,
+          .etv-steps-on .section.donation > .field.radio {
             grid-row: auto !important;
           }
         }
@@ -2175,6 +2167,10 @@ $50, $100, $500 or whatever you are inspired to invest in the community!{% endbl
               // "Other" stays inside .section.donation, because that is where Bloomerang reads the chosen amount.
               var rows = Math.ceil(levelCount / 2);
               donation.style.gridTemplateRows = 'repeat(' + rows + ', auto)';
+              // An odd count gives the right column the extra level, so the largest sits alone on the last row:
+              // pinning the first right-hand level to row 1 starts the second column there.
+              var firstRight = donation.querySelectorAll('.field.radio:not(.other-option)')[levelCount - rows];
+              if (firstRight) { firstRight.style.gridRow = '1'; }
               if (otherOption && otherAmount) {
                 other = document.createElement('div');
                 other.className = 'etv-other';
@@ -2213,6 +2209,7 @@ $50, $100, $500 or whatever you are inspired to invest in the community!{% endbl
               relabels.forEach(function (r) { r[0].textContent = r[1]; });
               if (switchedToCard) { form.querySelector('#DebitCard').checked = true; }
               donation.style.gridTemplateRows = '';
+              if (firstRight) { firstRight.style.gridRow = ''; }
               pay.classList.remove('etv-paysimple');
               form.classList.remove('etv-steps-on');
               skip(err);
